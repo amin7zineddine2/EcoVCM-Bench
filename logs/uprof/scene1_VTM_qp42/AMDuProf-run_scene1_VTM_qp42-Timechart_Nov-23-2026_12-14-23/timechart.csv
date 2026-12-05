@@ -1,0 +1,33 @@
+AMDPROFILER POWER PROFILE REPORT
+
+AMDuProfCLI.exe Version 5.2.431.0,
+
+LAUNCHED APPLICATION DETAILS
+Target Path:,scripts\run_scene1_VTM_qp42.bat,
+Command Line Arguments:,,
+Working Directory:,C:\Users\user\Desktop\EcoVCM-Bench,
+CPU Core Affinity Mask:,,
+
+PROFILE DETAILS
+CPU Details:,Family(0x17) Model(0x60)
+Sampling Interval:,1000 milli-seconds
+Profile Start Time:,Nov-23-2026_12-14-23,
+
+PROFILED COUNTERS
+COUNTER ID,NAME,CATEGORY,UNIT,DESCRIPTION
+48.,socket0-package-power,Power,W,Socket0-Average Package Power reported in Watts.
+50.,core0-power,Power,W,Core0-Average Power reported in Watts.
+52.,core1-power,Power,W,Core1-Average Power reported in Watts.
+54.,core2-power,Power,W,Core2-Average Power reported in Watts.
+56.,core3-power,Power,W,Core3-Average Power reported in Watts.
+58.,core4-power,Power,W,Core4-Average Power reported in Watts.
+60.,core5-power,Power,W,Core5-Average Power reported in Watts.
+62.,core6-power,Power,W,Core6-Average Power reported in Watts.
+64.,core7-power,Power,W,Core7-Average Power reported in Watts.
+
+PROFILE RECORDS
+RecordId,Timestamp,socket0-package-power,core0-power,core1-power,core2-power,core3-power,core4-power,core5-power,core6-power,core7-power
+1,12:14:24:689,    3.38,    0.47,    0.51,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+2,12:14:25:694,    3.40,    0.68,    0.23,    0.04,    0.00,    0.00,    0.00,    0.00,    0.00
+3,12:14:26:697,    3.28,    0.51,    0.31,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+5,12:14:28:701,    3.31,    0.81,    0.22,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00

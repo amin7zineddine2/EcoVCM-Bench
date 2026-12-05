@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\title{\textbf{EcoVCM-Bench : Évaluation des Compromis Qualité, Débit, Temps et Énergie entre VTM et ECM pour le \textit{Video Coding for Machines}}}
+\author{Mohamed Amine Zineddine \and Zaid Akhatar \\ \small Projet de Recherche — Sujet S6}
+\date{Novembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Le paradigme du \textit{Video Coding for Machines} (VCM) vise à compresser les flux visuels non plus pour la perception humaine, mais pour maximiser la précision d'algorithmes d'analyse automatique tout en minimisant le débit binaire et l'empreinte énergétique du pipeline. Dans ce rapport, nous présentons \textbf{EcoVCM-Bench}, un banc d'essai expérimental complet comparant le codec de référence VVC (\textbf{VTM}) et son successeur expérimental (\textbf{ECM}) sur une tâche de détection d'objets (\textbf{YOLOv8n}). Nos mesures matérielles réalisées sur processeur AMD Ryzen 7 via \textbf{AMD uProf} démontrent que si ECM réduit le débit binaire de $11{,}4\%$ à précision machine équivalente ($F_1 = 100\%$), il entraîne un surcoût énergétique total de facteur $\times 10{,}9$ ($133{,}88\text{ J}$ contre $12{,}25\text{ J}$ à $\text{QP}=27$). Par ailleurs, nous mettons en évidence une forte divergence entre la qualité signal classique (Y-PSNR) et la précision machine à forte compression ($\text{QP}=42$), ainsi que l'existence d'un point de fonctionnement optimal autour de $\text{QP}=35$ sur la frontière de Pareto.
+\end{abstract}
+
+\section{Introduction et Problématique}
+La croissance exponentielle des flux vidéo traités par des systèmes autonomes, de vidéosurveillance intelligente ou d'analyse urbaine impose de repenser la chaîne de compression. Les normes classiques telles que H.266/VVC (\textit{VTM}) et les outils d'exploration de nouvelle génération (\textit{ECM}) sont optimisés pour la fidélité perceptuelle humaine (mesurée par le Y-PSNR ou le SSIM). Or, les réseaux de neurones profonds comme YOLO s'appuient sur des caractéristiques sémantiques et structurelles distinctes de la sensibilité de l'œil humain.
+
+L'objectif de l'étude \textbf{EcoVCM-Bench} est de quantifier rigoureusement le compromis quadri-dimensionnel \textbf{(Qualité Machine / Débit / Temps / Énergie)} sur l'ensemble du pipeline VCM :
+\begin{equation}
+E_{\text{totale}} = E_{\text{encodage}} + E_{\text{décodage}} + E_{\text{inférence}}
+\end{equation}
+
+\section{Protocole Expérimental et Architecture du Pipeline}
+\subsection{Environnement Matériel et Logiciel}
+Toutes les expériences ont été exécutées sur une station mobile équipée d'un processeur \textbf{AMD Ryzen 7} sous Windows 11. Les logiciels de référence MPEG \textbf{VTM} (\textit{Anchor}) et \textbf{ECM} (\textit{Test}) ont été compilés nativement en mode \textit{Release x64} avec optimisation SIMD AVX2 via Visual Studio 2026.
+
+\subsection{Métrologie Énergétique via AMD uProf}
+La consommation énergétique du boîtier processeur (\texttt{socket0-package-power}, exprimée en Watts) est échantillonnée toutes les $100\text{ ms}$ à l'aide de l'outil officiel \texttt{AMDuProfCLI.exe} (\texttt{timechart --event power}). L'énergie consommée sur chaque phase de durée $T$ est obtenue par intégration temporelle :
+\begin{equation}
+E = \int_{0}^{T} P_{\text{package}}(t)\,dt \approx \sum_{k=1}^{N} P_k \cdot \Delta t \quad (\Delta t = 0{,}1\text{ s})
+\end{equation}
+
+\subsection{Jeu de Données, Points de Fonctionnement et Tâche Machine}
+Afin d'éviter tout biais lié à un point de quantification unique, chaque séquence ($768 \times 432$, \texttt{yuv420p}) contenant des objets urbains (véhicules et piétons) est encodée en configuration \textit{All-Intra} selon trois niveaux de compression : $\text{QP} \in \{27, 35, 42\}$.
+
+Les flux binaires générés sont décodés (\texttt{yuv420p10le}) puis évalués par le détecteur \textbf{YOLOv8n} (\texttt{imgsz=640}, seuil de confiance $0{,}25$). Les prédictions obtenues sur la vidéo source non compressée constituent la \textbf{baseline de référence} ($F_1 = 100\%$). La précision machine après compression est mesurée via le score $F_1$ et l'Intersection sur l'Union moyenne ($\text{IoU} \ge 0{,}5$).
+
+\section{Résultats Expérimentaux et Analyse Multi-Objectifs}
+\subsection{Synthèse Quantitative Consolidée}
+Le Tableau~\ref{tab:resultats} présente les performances moyennes mesurées pour VTM et ECM aux trois points de fonctionnement.
+
+\begin{table}[H]
+\centering
+\caption{Performances moyennes comparées de VTM (Anchor) et ECM (Test) sur le pipeline EcoVCM-Bench.}
+\label{tab:resultats}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccccccccccc}
+\toprule
+\textbf{Encodeur} & \textbf{QP} & \textbf{Débit (kbps)} & \textbf{Y-PSNR (dB)} & \textbf{$F_1$ Machine (\%)} & \textbf{IoU} & \textbf{$t_{\text{enc}}$ (s)} & \textbf{$t_{\text{dec}}$ (s)} & \textbf{$E_{\text{enc}}$ (J)} & \textbf{$E_{\text{dec}}$ (J)} & \textbf{$E_{\text{inf}}$ (J)} & \textbf{$E_{\text{totale}}$ (J)} \\
+\midrule
+VTM (Anchor) & 27 & 676,80 & 47,51 & \textbf{100,00} & 0,986 & 21,55 & 0,107 & 11,22 & 0,74 & 0,28 & \textbf{12,25} \\
+VTM (Anchor) & 35 & 307,67 & 43,16 & \textbf{88,89}  & 0,977 & 10,84 & 0,108 & 4,12  & 0,66 & 0,24 & \textbf{5,02} \\
+VTM (Anchor) & 42 & 162,40 & 39,17 & \textbf{22,22}  & 0,315 & 6,22  & 0,101 & 2,29  & 0,63 & 0,31 & \textbf{3,23} \\
+\midrule
+ECM (Test)   & 27 & 599,47 & 47,85 & \textbf{100,00} & 0,989 & 199,15 & 0,398 & 130,71 & 2,88 & 0,29 & \textbf{133,88} \\
+ECM (Test)   & 35 & 281,00 & 43,72 & \textbf{88,89}  & 0,969 & 91,25  & 0,357 & 86,29  & 4,23 & 0,44 & \textbf{90,96} \\
+ECM (Test)   & 42 & 152,27 & 39,69 & \textbf{22,22}  & 0,322 & 61,72  & 0,322 & 52,93  & 3,67 & 0,41 & \textbf{57,01} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Compromis Débit–Précision et Divergence avec le Y-PSNR}
+Les Figures~\ref{fig:rd_acc} et~\ref{fig:rd_psnr} illustrent l'évolution de la précision machine et du Y-PSNR en fonction du débit binaire.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_precision_vs_debit.png}
+    \caption{Précision machine ($F_1$) vs Débit binaire.}
+    \label{fig:rd_acc}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_psnr_vs_debit.png}
+    \caption{Qualité signal (Y-PSNR) vs Débit binaire.}
+    \label{fig:rd_psnr}
+\end{minipage}
+\end{figure}
+
+Deux phénomènes majeurs ressortent :
+\begin{enumerate}
+    \item \textbf{Effet de seuil non linéaire de la tâche machine :} Entre $\text{QP}=27$ et $\text{QP}=35$, le débit est divisé par $2{,}2$ ($676{,}8 \rightarrow 307{,}7\text{ kbps}$ pour VTM), tandis que la précision YOLOv8 reste élevée ($88{,}89\%$, $\text{IoU} > 0{,}96$). En revanche, le passage à $\text{QP}=42$ provoque un effondrement brutal du score $F_1$ à $22{,}22\%$ (disparition d'objets de petite taille et faux positifs), alors que le Y-PSNR affiche encore une qualité visuelle trompeusement acceptable ($39{,}17\text{ dB}$ à $39{,}69\text{ dB}$).
+    \item \textbf{Efficacité de compression d'ECM :} À précision machine identique, ECM économise entre $6{,}2\%$ ($\text{QP}=42$) et $11{,}4\%$ ($\text{QP}=27$) de bande passante par rapport à VTM, tout en maintenant un gain systématique de $+0{,}34$ à $+0{,}56\text{ dB}$ en Y-PSNR.
+\end{enumerate}
+
+\subsection{Décomposition des Coûts Temporels et Énergétiques}
+Les Figures~\ref{fig:energie} et~\ref{fig:decomp} détaillent l'empreinte énergétique du pipeline complet.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_precision_vs_energie.png}
+    \caption{Précision machine vs Énergie totale.}
+    \label{fig:energie}
+\end{minipage}\hfill
+\begin{minipage}{0.53\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_decomposition_couts.png}
+    \caption{Répartition énergétique et latence récepteur.}
+    \label{fig:decomp}
+\end{minipage}
+\end{figure}
+
+L'analyse par composant révèle une asymétrie critique :
+\begin{itemize}
+    \item \textbf{Domination de l'encodage :} L'encodage représente plus de $91\%$ de l'énergie totale sous VTM et jusqu'à $97{,}6\%$ sous ECM. L'exploration exhaustive des modes de prédiction et de transformation dans ECM multiplie l'énergie d'encodage par $\times 11{,}6$ à $\text{QP}=27$ ($130{,}71\text{ J}$ contre $11{,}22\text{ J}$) et par $\times 20{,}9$ à $\text{QP}=35$ ($86{,}29\text{ J}$ contre $4{,}12\text{ J}$).
+    \item \textbf{Latence côté récepteur (Décodage + Inférence) :} Alors que l'inférence YOLOv8n reste quasi constante autour de $36$ à $46\text{ ms}$ ($0{,}24$ à $0{,}44\text{ J}$), le temps de décodage d'ECM ($322$ à $398\text{ ms}$) est environ \textbf{$3{,}5$ fois plus élevé} que celui de VTM ($101$ à $108\text{ ms}$), ce qui pénalise les applications temps réel sur terminaux embarqués.
+\end{itemize}
+
+\subsection{Frontière de Pareto et Recommandations Architecturales}
+La Figure~\ref{fig:pareto} projette l'ensemble des configurations évaluées dans l'espace multi-objectifs (Débit, Énergie totale, Précision machine $F_1$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig5_frontiere_pareto.png}
+\caption{Espace de compromis multi-objectifs et frontière de Pareto (EcoVCM-Bench).}
+\label{fig:pareto}
+\end{figure}
+
+\begin{itemize} 
+    \item \textbf{Scénario \textit{Edge / IoT} sous contrainte énergétique :} \textbf{VTM à $\text{QP}=35$} constitue le meilleur point de Pareto global. Il offre une réduction de $54{,}5\%$ du débit par rapport à $\text{QP}=27$ pour une dépense énergétique totale de seulement $5{,}02\text{ J}$ et une précision machine de $88{,}89\%$.
+    \item \textbf{Scénario \textit{Cloud / Serveur} à bande passante ultra-contrainte :} \textbf{ECM à $\text{QP}=27$ ou $\text{QP}=35$} ne se justifie que lorsque le coût énergétique de transmission réseau dépasse largement le coût de calcul CPU côté émetteur, car chaque pourcent de débit économisé par ECM coûte environ $10\text{ J}$ supplémentaires d'énergie CPU.
+\end{itemize}
+
+\section{Limites et Perspectives}
+Cette étude porte sur des séquences encodées en mode \textit{All-Intra} à résolution $768 \times 432$ et utilise la détection sur trame source comme vérité terrain de référence. L'extension de \textbf{EcoVCM-Bench} aux configurations temporelles \textit{Low-Delay P} et \textit{Random Access}, ainsi qu'à des tâches de segmentation d'instances et de suivi multi-objets sur des séquences HD/4K avec annotations manuelles (COCO/MOT), constituera la prochaine étape de validation.
+
+\section{Conclusion}
+À travers \textbf{EcoVCM-Bench}, nous avons démontré que le gain de compression apporté par ECM par rapport à VTM ($\sim 6\%$ à $11\%$ de réduction de débit) s'accompagne d'un coût énergétique d'encodage supérieur d'un ordre de grandeur ($\times 10{,}9$ à $\times 18{,}1$). Dans une optique de déploiement VCM éco-responsable, l'optimisation conjointe du paramètre de quantification ($\text{QP} \approx 35$ sous VTM) permet d'atteindre un compromis nettement plus favorable que le recours systématique à des outils de codage de complexité extrême.
+
+\end{document}

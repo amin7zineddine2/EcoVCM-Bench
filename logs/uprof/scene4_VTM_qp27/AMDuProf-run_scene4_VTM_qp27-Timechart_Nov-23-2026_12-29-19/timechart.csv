@@ -1,0 +1,42 @@
+AMDPROFILER POWER PROFILE REPORT
+
+AMDuProfCLI.exe Version 5.2.431.0,
+
+LAUNCHED APPLICATION DETAILS
+Target Path:,scripts\run_scene4_VTM_qp27.bat,
+Command Line Arguments:,,
+Working Directory:,C:\Users\user\Desktop\EcoVCM-Bench,
+CPU Core Affinity Mask:,,
+
+PROFILE DETAILS
+CPU Details:,Family(0x17) Model(0x60)
+Sampling Interval:,1000 milli-seconds
+Profile Start Time:,Nov-23-2026_12-29-19,
+
+PROFILED COUNTERS
+COUNTER ID,NAME,CATEGORY,UNIT,DESCRIPTION
+48.,socket0-package-power,Power,W,Socket0-Average Package Power reported in Watts.
+50.,core0-power,Power,W,Core0-Average Power reported in Watts.
+52.,core1-power,Power,W,Core1-Average Power reported in Watts.
+54.,core2-power,Power,W,Core2-Average Power reported in Watts.
+56.,core3-power,Power,W,Core3-Average Power reported in Watts.
+58.,core4-power,Power,W,Core4-Average Power reported in Watts.
+60.,core5-power,Power,W,Core5-Average Power reported in Watts.
+62.,core6-power,Power,W,Core6-Average Power reported in Watts.
+64.,core7-power,Power,W,Core7-Average Power reported in Watts.
+
+PROFILE RECORDS
+RecordId,Timestamp,socket0-package-power,core0-power,core1-power,core2-power,core3-power,core4-power,core5-power,core6-power,core7-power
+1,12:29:20:647,   20.29,    0.15,    8.66,    5.87,    2.42,    0.06,    0.09,    0.06,    0.06
+2,12:29:21:650,   18.62,    0.04,    9.55,    5.66,    0.47,    0.03,    0.04,    0.04,    0.03
+3,12:29:22:657,   19.05,    0.07,    9.72,    5.60,    1.43,    0.07,    0.13,    0.07,    0.05
+4,12:29:23:660,   18.52,    0.30,    7.31,    4.02,    1.22,    0.13,    2.55,    1.01,    0.07
+5,12:29:24:661,   13.17,    0.05,    0.10,    0.06,    1.15,    0.03,    9.97,    0.06,    0.03
+6,12:29:25:670,   12.64,    0.08,    0.09,    0.51,    5.41,    0.06,    4.50,    0.10,    0.05
+7,12:29:26:672,   12.06,    0.09,    3.23,    0.26,    6.45,    0.08,    0.05,    0.05,    0.07
+8,12:29:27:675,   11.72,    0.10,    9.78,    0.12,    0.04,    0.03,    0.04,    0.05,    0.03
+9,12:29:28:678,   12.35,    0.05,    9.79,    0.59,    0.09,    0.04,    0.05,    0.05,    0.05
+10,12:29:29:686,   12.38,    0.07,    1.19,    0.21,    0.16,    0.08,    0.09,    0.07,    8.83
+11,12:29:30:693,   11.85,    0.04,    0.06,    0.07,    0.07,    0.06,    0.05,    0.03,    9.90
+12,12:29:31:699,   11.90,    0.07,    0.09,    0.09,    3.10,    0.05,    0.07,    0.05,    6.70
+13,12:29:32:703,   11.25,    0.04,    0.06,    0.08,    9.51,    0.03,    0.04,    0.03,    0.03

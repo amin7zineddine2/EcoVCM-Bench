@@ -1,0 +1,1 @@
+bin\vtm\EncoderApp.exe -c configs\encoder_intra_vtm.cfg -i data\raw_yuv\scene4.yuv -wdt 768 -hgt 432 -fr 25 -f 1 -q 35 -b data\bitstreams\scene4_VTM_qp35.bin -o data\decoded_png\rec_scene4_VTM_qp35.yuv > logs\codecs\scene4_VTM_qp35.txt

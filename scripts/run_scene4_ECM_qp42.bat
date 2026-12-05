@@ -1,0 +1,1 @@
+bin\ecm\EncoderApp.exe -c configs\encoder_intra_ecm.cfg -i data\raw_yuv\scene4.yuv -wdt 768 -hgt 432 -fr 25 -f 1 -q 42 -b data\bitstreams\scene4_ECM_qp42.bin -o data\decoded_png\rec_scene4_ECM_qp42.yuv > logs\codecs\scene4_ECM_qp42.txt

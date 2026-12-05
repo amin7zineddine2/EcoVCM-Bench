@@ -1,0 +1,18 @@
+# Fichiers video bruts et flux compresses lourds
+*.yuv
+*.bin
+*.png
+!results/figures/*.png
+
+# Executables compiles, poids de modeles et archives
+*.exe
+*.dll
+*.pt
+*.zip
+overleaf_pack/
+
+# Fichiers temporaires Python et LaTeX
+__pycache__/
+*.aux
+*.log
+*.out

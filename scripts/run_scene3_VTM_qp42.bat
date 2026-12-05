@@ -1,0 +1,1 @@
+bin\vtm\EncoderApp.exe -c configs\encoder_intra_vtm.cfg -i data\raw_yuv\scene3.yuv -wdt 768 -hgt 432 -fr 25 -f 1 -q 42 -b data\bitstreams\scene3_VTM_qp42.bin -o data\decoded_png\rec_scene3_VTM_qp42.yuv > logs\codecs\scene3_VTM_qp42.txt

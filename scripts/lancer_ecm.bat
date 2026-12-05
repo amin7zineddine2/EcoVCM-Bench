@@ -1,0 +1,1 @@
+bin\ecm\EncoderApp.exe -c configs\encoder_intra_ecm.cfg -i data\raw_yuv\Video1.yuv -wdt 1920 -hgt 1080 -fr 25 -f 1 -q 32 -b data\bitstreams\sortie_ecm_qp32.bin -o data\decoded_png\rec_ecm_qp32.yuv > logs\codecs\log_ecm_qp32.txt 

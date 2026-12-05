@@ -1,0 +1,42 @@
+AMDPROFILER POWER PROFILE REPORT
+
+AMDuProfCLI.exe Version 5.2.431.0,
+
+LAUNCHED APPLICATION DETAILS
+Target Path:,scripts\run_scene3_VTM_qp35.bat,
+Command Line Arguments:,,
+Working Directory:,C:\Users\user\Desktop\EcoVCM-Bench,
+CPU Core Affinity Mask:,,
+
+PROFILE DETAILS
+CPU Details:,Family(0x17) Model(0x60)
+Sampling Interval:,1000 milli-seconds
+Profile Start Time:,Nov-23-2026_12-22-04,
+
+PROFILED COUNTERS
+COUNTER ID,NAME,CATEGORY,UNIT,DESCRIPTION
+48.,socket0-package-power,Power,W,Socket0-Average Package Power reported in Watts.
+50.,core0-power,Power,W,Core0-Average Power reported in Watts.
+52.,core1-power,Power,W,Core1-Average Power reported in Watts.
+54.,core2-power,Power,W,Core2-Average Power reported in Watts.
+56.,core3-power,Power,W,Core3-Average Power reported in Watts.
+58.,core4-power,Power,W,Core4-Average Power reported in Watts.
+60.,core5-power,Power,W,Core5-Average Power reported in Watts.
+62.,core6-power,Power,W,Core6-Average Power reported in Watts.
+64.,core7-power,Power,W,Core7-Average Power reported in Watts.
+
+PROFILE RECORDS
+RecordId,Timestamp,socket0-package-power,core0-power,core1-power,core2-power,core3-power,core4-power,core5-power,core6-power,core7-power
+1,12:22:5:113,    3.49,    0.46,    0.54,    0.14,    0.00,    0.00,    0.00,    0.00,    0.00
+2,12:22:6:118,    3.37,    0.48,    0.40,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+4,12:22:8:128,    3.35,    0.77,    0.17,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+5,12:22:9:133,    3.34,    0.81,    0.11,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+6,12:22:10:138,    3.32,    0.65,    0.06,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+7,12:22:11:142,    3.33,    0.84,    0.20,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+8,12:22:12:144,    3.32,    0.41,    0.01,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+9,12:22:13:150,    3.43,    0.84,    0.44,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+10,12:22:14:155,    3.30,    0.85,    0.01,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+11,12:22:15:158,    3.35,    0.82,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+12,12:22:16:161,    3.37,    0.60,    0.03,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+14,12:22:18:164,    3.37,    0.65,    0.22,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
+15,12:22:19:165,    3.18,    0.85,    0.37,    0.00,    0.00,    0.00,    0.00,    0.00,    0.00
